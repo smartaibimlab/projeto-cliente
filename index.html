@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projeto BIM - SPO-ARQ-PE-DEL-RIACHÃO</title>
+  <title>Visualizador BIM</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -22,7 +22,7 @@
       font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px;
       margin-bottom: 12px; letter-spacing: 0.5px;
     }
-    h1 { font-size: 20px; margin: 0 0 8px 0; color: #ffffff; }
+    h1 { font-size: 20px; margin: 0 0 8px 0; color: #ffffff; word-break: break-word; }
     p { font-size: 14px; color: #cbd5e1; margin: 0 0 28px 0; line-height: 1.5; }
     .btn {
       display: block; width: 100%;
@@ -37,30 +37,38 @@
 <body>
   <div class="card">
     <span class="tag">VISUALIZADOR BIM</span>
-    <h1>SPO-ARQ-PE-DEL-RIACHÃO</h1>
+    <h1 id="titulo-projeto">PROJETO BIM</h1>
     <p>Escolha abaixo como deseja visualizar o projeto no seu dispositivo:</p>
 
-    <a id="btn3d" href="https://ifcvieweronline.eu" rel="noopener noreferrer" class="btn btn-3d">🧊 Abrir Modelo 3D Interativo</a>
+    <a id="btn3d" href="#" rel="noopener noreferrer" class="btn btn-3d">🧊 Abrir Modelo 3D Interativo</a>
     <a id="btnPdf" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-pdf">📄 Abrir Pranchas / Plantas (PDF)</a>
 
     <div class="info">No modo 3D você pode fazer cortes, ver a planta e clicar nas peças para ver detalhes.</div>
   </div>
 
   <script>
-    const USUARIO_HF = "samrtaibim";
-    const DATASET_HF = "projeto-delegacia-riachao";
-    const NOME_PROJETO = "SPO-ARQ-PE-DEL-RIACHÃO";
+    // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (terminada em /exec):
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm4cSvRMULFnXswbKa_7LwwMIMU6TfjhSlmHq43p1dUuB91JnHuIlELCUHwAu46OjkBQ/exec";
 
-    const baseHf = `https://huggingface.co{USUARIO_HF}/${DATASET_HF}/resolve/main/`;
-    const ifcUrl = baseHf + encodeURIComponent(NOME_PROJETO + ".ifc") + "?download=true";
-    const pdfUrl = baseHf + encodeURIComponent(NOME_PROJETO + ".pdf");
+    // Lê os dados direto do link do QR Code
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get("nome") || "SPO-ARQ-PE-DEL-RIACHÃO";
+    const idIfc = params.get("ifc");
+    const idPdf = params.get("pdf");
 
-    const viewerHost = "https://ifcvieweronline.eu";
-    document.getElementById('btn3d').href =
-      viewerHost + "?model=" + encodeURIComponent(ifcUrl) +
-      "&ui=client&validate=0&drawings=plan&finish=daylight&lang=pt";
+    document.getElementById("titulo-projeto").textContent = nome;
 
-    document.getElementById('btnPdf').href = pdfUrl;
+    if (idIfc) {
+      const ifcDirectUrl = `${APPS_SCRIPT_URL}?id=${encodeURIComponent(idIfc)}`;
+      const viewerHost = "https://ifcvieweronline.eu";
+      document.getElementById("btn3d").href =
+        viewerHost + "?model=" + encodeURIComponent(ifcDirectUrl) +
+        "&ui=client&validate=0&drawings=plan&finish=daylight&lang=pt";
+    }
+
+    if (idPdf) {
+      document.getElementById("btnPdf").href = `https://google.com{encodeURIComponent(idPdf)}/view`;
+    }
   </script>
 </body>
 </html>
