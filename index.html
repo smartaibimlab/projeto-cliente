@@ -28,11 +28,19 @@
       display: block; width: 100%; border: none; cursor: pointer;
       padding: 16px; border-radius: 10px;
       font-size: 16px; font-weight: bold; margin-bottom: 14px;
+      background: #2563eb; color: #ffffff;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .btn-3d { background: #2563eb; color: #ffffff; }
-    .btn-pdf { background: #334155; color: #ffffff; border: 1px solid #475569; }
+    .btn:last-of-type { margin-bottom: 0; }
+    .btn:not(:disabled):hover {
+      background: #3b82f6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+    }
+    .btn:not(:disabled):active {
+      transform: translateY(0);
+    }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .info { font-size: 12px; color: #94a3b8; margin-top: 18px; }
   </style>
 </head>
 <body>
@@ -41,10 +49,8 @@
     <h1 id="titulo-projeto">Carregando projeto...</h1>
     <p id="subtitulo">Buscando arquivos na pasta do projeto...</p>
 
-    <button type="button" id="btn3d" class="btn btn-3d" disabled>🧊 Abrir Modelo 3D Interativo</button>
-    <button type="button" id="btnPdf" class="btn btn-pdf" disabled>📄 Abrir Pranchas / Plantas (PDF)</button>
-
-    <div class="info">No modo 3D você pode fazer cortes, ver a planta e clicar nas peças para ver detalhes.</div>
+    <button type="button" id="btn3d" class="btn" disabled>🧊 Abrir Modelo 3D Interativo</button>
+    <button type="button" id="btnPdf" class="btn" disabled>📄 Abrir as Plantas</button>
   </div>
 
   <script>
@@ -82,7 +88,7 @@
           btnPdf.disabled = false;
           btnPdf.onclick = () => { window.location.href = dados.pdfUrl; };
         } else {
-          btnPdf.textContent = "📄 PDF não encontrado na pasta do Drive";
+          btnPdf.textContent = "📄 Plantas não encontradas na pasta";
         }
       } catch (e) {
         document.getElementById("titulo-projeto").textContent = "Erro ao acessar pasta";
