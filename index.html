@@ -119,7 +119,7 @@
           const ifcDirectUrl = APPS_SCRIPT_URL + "?id=" + encodeURIComponent(dados.ifcId);
           const viewerHost = "https://" + "www.ifcvieweronline.eu/";
           const link3d = viewerHost + "?model=" + encodeURIComponent(ifcDirectUrl) +
-            "&ui=client&validate=0&drawings=plan&finish=daylight&lang=pt";
+            "&ui=minimal&validate=0&toolbar=1&finish=daylight&lang=pt";
 
           btn3d.disabled = false;
           btn3d.onclick = () => { window.location.href = link3d; };
