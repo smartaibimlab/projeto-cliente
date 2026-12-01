@@ -17,6 +17,15 @@
       padding: 32px 24px; max-width: 420px; width: 100%; text-align: center;
       box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
+    .logo {
+      display: block;
+      max-width: 240px;
+      max-height: 75px;
+      width: auto;
+      height: auto;
+      margin: 0 auto 20px auto;
+      object-fit: contain;
+    }
     .tag {
       display: inline-block; background: #334155; color: #94a3b8;
       font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px;
@@ -45,6 +54,7 @@
 </head>
 <body>
   <div class="card">
+    <img src="./logo.png" alt="Logotipo" class="logo" onerror="this.style.display='none'">
     <span class="tag">VISUALIZADOR BIM</span>
     <h1 id="titulo-projeto">Carregando projeto...</h1>
     <p id="subtitulo">Buscando arquivos na pasta do projeto...</p>
